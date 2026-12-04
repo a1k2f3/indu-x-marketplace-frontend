@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f7f7f2;
+  --foreground: #17372d;
+  --brand: #1f493a;
+  --brand-strong: #14372b;
+  --accent: #e77c4a;
+  --muted: #718078;
+  --line: #e4e8df;
 }
 
 @theme inline {
@@ -12,15 +18,446 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100%;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: #dce9de;
+  color: var(--brand-strong);
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+input,
+select,
+textarea {
+  border-color: var(--line);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #e77c4a66;
+  outline-offset: 2px;
+}
+
+.marketplace-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid #e4e8df;
+  background: #fffffff2;
+  backdrop-filter: blur(16px);
+}
+
+.marketplace-header-inner {
+  display: flex;
+  min-height: 4.5rem;
+  max-width: 90rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin: 0 auto;
+  padding: 0.65rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.marketplace-brand,
+.role-dashboard-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.65rem;
+  color: #1f493a;
+  font-size: 1.05rem;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.marketplace-brand > span:last-child > span {
+  color: #e77c4a;
+}
+
+.marketplace-brand-mark {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: #1f493a;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.marketplace-main-nav,
+.marketplace-account-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.marketplace-main-nav {
+  flex: 1;
+  justify-content: center;
+  gap: 1.6rem;
+}
+
+.marketplace-main-nav a,
+.marketplace-nav-link {
+  color: #52655d;
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.marketplace-main-nav a:hover,
+.marketplace-nav-link:hover {
+  color: #17372d;
+}
+
+.marketplace-nav-button {
+  display: inline-flex;
+  min-height: 2.4rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.marketplace-nav-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.marketplace-nav-primary {
+  background: #1f493a;
+  color: #fff;
+}
+
+.marketplace-nav-primary:hover {
+  background: #14372b;
+}
+
+.marketplace-nav-secondary {
+  border-color: #dce5da;
+  background: #f5f8f2;
+  color: #29483d;
+}
+
+.marketplace-nav-secondary:hover {
+  border-color: #b7c9b9;
+  background: #edf2e9;
+}
+
+.marketplace-nav-placeholder {
+  display: inline-block;
+  width: 7rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: #edf0eb;
+}
+
+.marketplace-header-error {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 2rem 0.65rem;
+  color: #a33e32;
+  font-size: 0.75rem;
+}
+
+.dashboard-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 86% 0%, #e8eee4 0, transparent 34rem),
+    #f7f7f2;
+}
+
+:where(.dashboard-card) {
+  border: 1px solid #e8ebe4;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 12px 35px -28px #17372d40;
+}
+
+.dashboard-section-title {
+  color: #17372d;
+  font-size: 1.1rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-eyebrow {
+  color: #a85e3b;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.dashboard-nav-link {
+  border: 1px solid #e4e8df;
+  border-radius: 9999px;
+  background: #fff;
+  padding: 0.6rem 0.9rem;
+  color: #3c584a;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.dashboard-nav-link:hover {
+  border-color: #b7c9b9;
+  background: #edf2e9;
+  color: #17372d;
+}
+
+.role-dashboard {
+  display: grid;
+  grid-template-columns: 14.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.role-dashboard-content {
+  min-width: 0;
+}
+
+.role-dashboard-sidebar {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  min-height: min(42rem, calc(100vh - 7rem));
+  flex-direction: column;
+  border: 1px solid #e5e9e1;
+  border-radius: 1.25rem;
+  background: #fff;
+  padding: 1rem;
+  box-shadow: 0 12px 35px -28px #17372d40;
+}
+
+.role-dashboard-brand {
+  padding: 0.35rem 0.25rem;
+}
+
+.role-dashboard-brand small {
+  display: block;
+  margin-top: 0.1rem;
+  color: #819087;
+  font-size: 0.65rem;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.role-dashboard-caption {
+  margin: 2rem 0 0.55rem;
+  padding: 0 0.6rem;
+  color: #9aa59e;
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.role-dashboard-nav {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.role-dashboard-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 0.8rem;
+  padding: 0.7rem 0.6rem;
+  color: #53665b;
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.role-dashboard-link:hover,
+.role-dashboard-link[aria-current="page"] {
+  background: #edf2e9;
+  color: #1f493a;
+}
+
+.role-dashboard-marker {
+  display: grid;
+  width: 1.85rem;
+  height: 1.85rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: #f3f5ef;
+  color: #6a7c70;
+  font-size: 0.55rem;
+  font-weight: 800;
+}
+
+.role-dashboard-link[aria-current="page"] .role-dashboard-marker {
+  background: #dfe9dd;
+  color: #1f493a;
+}
+
+.role-dashboard-browse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  border-radius: 0.8rem;
+  background: #1f493a;
+  padding: 0.75rem;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.role-dashboard-browse:hover {
+  background: #14372b;
+}
+
+@media (max-width: 850px) {
+  .marketplace-header-inner {
+    flex-wrap: wrap;
+  }
+
+  .marketplace-main-nav {
+    order: 3;
+    flex: 0 0 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 1.1rem;
+    padding: 0.3rem 0;
+    scrollbar-width: thin;
+  }
+
+  .marketplace-main-nav a {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .marketplace-account-nav {
+    margin-left: auto;
+  }
+
+  .role-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .role-dashboard-sidebar {
+    position: static;
+    min-height: 0;
+    padding: 0.8rem;
+  }
+
+  .role-dashboard-caption,
+  .role-dashboard-browse {
+    display: none;
+  }
+
+  .role-dashboard-nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+  }
+
+  .role-dashboard-link {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .marketplace-header-inner {
+    min-height: 4rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .marketplace-brand {
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .marketplace-brand-mark {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .marketplace-account-nav {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+
+  .marketplace-main-nav {
+    gap: 0.9rem;
+    padding: 0.2rem 0 0.35rem;
+  }
+
+  .marketplace-nav-button {
+    min-height: 2.2rem;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.67rem;
+  }
+
+  .marketplace-nav-link {
+    font-size: 0.7rem;
+  }
+
+  .role-dashboard-link {
+    gap: 0.4rem;
+    padding: 0.55rem 0.6rem;
+    font-size: 0.7rem;
+  }
+
+  .role-dashboard-marker {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
